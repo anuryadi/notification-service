@@ -1,7 +1,7 @@
 include .env
 export
 
-.PHONY: run swagger migrate-up migrate-down migrate-create help test lint docker-build docker-up docker-down
+.PHONY: run swagger migrate-up migrate-down migrate-create help test lint docker-build docker-up docker-down security-check
 
 run:
 	go run cmd/api/main.go
@@ -41,6 +41,10 @@ lint:
 	@chmod +x scripts/lint.sh
 	@./scripts/lint.sh
 
+security-check:
+	@chmod +x scripts/security-check.sh
+	@./scripts/security-check.sh
+
 docker-build:
 	docker-compose build
 
@@ -62,6 +66,7 @@ help:
 	@echo "  make migrate-create - Create new migration files"
 	@echo "  make test           - Run tests with coverage"
 	@echo "  make lint           - Run linters"
+	@echo "  make security-check - Run security checks"
 	@echo "  make docker-build   - Build Docker image"
 	@echo "  make docker-up      - Start Docker containers"
 	@echo "  make docker-down    - Stop Docker containers"

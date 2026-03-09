@@ -2,12 +2,18 @@
 
 Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal pattern menggunakan Echo v4.
 
+[![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)](https://go.dev/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 ## Features
 
 ✅ Clean Architecture dengan dependency injection  
 ✅ PostgreSQL (SQLX) & Redis support  
 ✅ JWT Authentication dengan middleware  
 ✅ Password hashing dengan bcrypt  
+✅ AES-256 encryption untuk sensitive data  
+✅ OTP generation & verification  
 ✅ Structured logging dengan Zap (trace ID per request)  
 ✅ Request validation dengan custom validators  
 ✅ Standardized API response (success, error, pagination)  
@@ -28,9 +34,10 @@ Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal patter
 ✅ File upload with validation  
 ✅ Local storage helper  
 ✅ Pagination helper  
-✅ Utility functions (string, time)  
+✅ Utility functions (string, time, slug, crypto, otp)  
 ✅ Unit tests dengan coverage  
 ✅ Linting dengan golangci-lint  
+✅ Security scanning dengan gosec  
 ✅ Docker & Docker Compose support  
 ✅ GitHub Actions CI/CD  
 ✅ Database migration scripts  
@@ -56,12 +63,22 @@ Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal patter
 │   ├── usecase/                    # Business logic
 │   └── repository/                 # Data access layer
 ├── pkg/                            # Reusable packages
-│   ├── config/
-│   ├── database/
-│   ├── logger/
-│   ├── validator/
+│   ├── config/                     # Configuration
+│   ├── database/                   # Database & transactions
+│   ├── logger/                     # Structured logging
+│   ├── validator/                  # Custom validators
 │   ├── errors/                     # Custom error types
-│   └── cache/                      # Redis cache helper
+│   ├── jwt/                        # JWT authentication
+│   ├── password/                   # Password hashing
+│   ├── cache/                      # Redis cache helper
+│   ├── queue/                      # Redis queue
+│   ├── email/                      # Email sender
+│   ├── storage/                    # File storage
+│   ├── response/                   # Response helpers
+│   ├── utils/                      # Utilities
+│   ├── otp/                        # OTP generation
+│   ├── crypto/                     # Encryption
+│   └── slug/                       # URL slug
 ├── migrations/                     # SQL migrations
 ├── scripts/                        # Build & test scripts
 └── docs/                           # Documentation
@@ -143,7 +160,10 @@ Create User:
 ```bash
 curl -X POST http://localhost:8080/api/v1/users \
   -H "Content-Type: application/json" \
-  -d '{"name":"John Doe","email":"john@example.com"}'
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com"
+  }'
 ```
 
 Get User List:
@@ -155,52 +175,6 @@ Get User by ID:
 ```bash
 curl http://localhost:8080/api/v1/users/1
 ```
-
-## Testing & Quality
-
-```bash
-# Run tests with coverage
-make test
-
-# Run linters
-make lint
-
-# Run both
-make test && make lint
-```
-
-## Docker Deployment
-
-```bash
-# Start all services (app, postgres, redis)
-make docker-up
-
-# View logs
-make docker-logs
-
-# Stop services
-make docker-down
-```
-
-## Documentation
-
-- [Quick Start Guide](docs/QUICK_START.md) ⭐
-- [Complete Features List](docs/FEATURES.md)
-- [Error Handling Guide](docs/ERROR_HANDLING.md)
-- [Authentication Guide](docs/AUTHENTICATION.md)
-- [Monitoring & Observability](docs/MONITORING.md)
-- [Production Features](docs/PRODUCTION_FEATURES.md)
-- [Deployment Guide](docs/DEPLOYMENT.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
-
-## Project Structure Highlights
-
-- **Clean separation**: Domain → Usecase → Repository → Delivery
-- **Interface-driven**: Easy mocking and testing
-- **Middleware stack**: Auth, CORS, Rate Limit, Timeout, Security, Logging, Metrics
-- **Helper packages**: JWT, Password, Cache, Queue, Email, Storage, Utils, Validator
-- **Production-ready**: Docker, CI/CD, Monitoring, Error handling
 
 ## Response Format
 
@@ -247,3 +221,67 @@ Error:
   "errors": {...}
 }
 ```
+
+## Testing & Quality
+
+```bash
+# Run tests with coverage
+make test
+
+# Run linters
+make lint
+
+# Run security checks
+make security-check
+
+# Run all checks
+make test && make lint && make security-check
+```
+
+## Docker Deployment
+
+```bash
+# Start all services (app, postgres, redis)
+make docker-up
+
+# View logs
+make docker-logs
+
+# Stop services
+make docker-down
+```
+
+## Documentation
+
+- [Quick Start Guide](docs/QUICK_START.md) ⭐
+- [Security Best Practices](docs/SECURITY.md) 🔒
+- [Complete Features List](docs/FEATURES.md)
+- [Error Handling Guide](docs/ERROR_HANDLING.md)
+- [Authentication Guide](docs/AUTHENTICATION.md)
+- [Monitoring & Observability](docs/MONITORING.md)
+- [Production Features](docs/PRODUCTION_FEATURES.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+## Project Structure Highlights
+
+- **Clean separation**: Domain → Usecase → Repository → Delivery
+- **Interface-driven**: Easy mocking and testing
+- **Middleware stack**: Auth, CORS, Rate Limit, Timeout, Security, Logging, Metrics
+- **Helper packages**: JWT, Password, Cache, Queue, Email, Storage, Utils, Validator, OTP, Crypto, Slug
+- **Production-ready**: Docker, CI/CD, Monitoring, Error handling, Security scanning
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Support
+
+- 📖 [Documentation](docs/)
+- 🐛 [Issue Tracker](https://github.com/yourusername/go-boilerplate/issues)
+- 💬 [Discussions](https://github.com/yourusername/go-boilerplate/discussions)
