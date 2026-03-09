@@ -68,6 +68,7 @@ func main() {
 	// Initialize handlers
 	userHandler := handler.NewUserHandler(userUsecase, customValidator)
 	healthHandler := handler.NewHealthHandler(db, redisClient)
+	metricsHandler := handler.NewMetricsHandler()
 
 	// Initialize Echo
 	e := echo.New()
@@ -76,10 +77,11 @@ func main() {
 
 	// Middleware
 	e.Use(middleware.Recover())
-	e.Use(middleware.CORS())
+	e.Use(custommw.CORS(cfg.CORS.AllowedOrigins))
 	e.Use(custommw.Security())
 	e.Use(custommw.RequestID())
 	e.Use(custommw.Logger(log))
+	e.Use(custommw.Metrics())
 	e.Use(custommw.Timeout(30 * time.Second))
 
 	// Rate limiting
@@ -88,10 +90,11 @@ func main() {
 
 	// Setup routes
 	route.Setup(&route.RouteConfig{
-		Echo:          e,
-		UserHandler:   userHandler,
-		HealthHandler: healthHandler,
-		Config:        cfg,
+		Echo:           e,
+		UserHandler:    userHandler,
+		HealthHandler:  healthHandler,
+		MetricsHandler: metricsHandler,
+		Config:         cfg,
 	})
 
 	// Start server

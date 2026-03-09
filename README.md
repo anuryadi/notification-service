@@ -6,23 +6,35 @@ Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal patter
 
 ✅ Clean Architecture dengan dependency injection  
 ✅ PostgreSQL (SQLX) & Redis support  
+✅ JWT Authentication dengan middleware  
+✅ Password hashing dengan bcrypt  
 ✅ Structured logging dengan Zap (trace ID per request)  
-✅ Request validation dengan go-playground/validator  
+✅ Request validation dengan custom validators  
 ✅ Standardized API response (success, error, pagination)  
 ✅ Swagger documentation (development only)  
 ✅ Graceful shutdown  
 ✅ Health check endpoint  
+✅ Prometheus metrics endpoint  
 ✅ Context propagation untuk timeout & cancellation  
 ✅ Custom error handling dengan proper HTTP status codes  
 ✅ Rate limiting per IP  
 ✅ Security headers (XSS, HSTS, CSP, etc)  
+✅ CORS configuration  
 ✅ Request timeout middleware  
 ✅ Redis caching helper  
+✅ Redis queue system  
+✅ Database transaction helper  
+✅ Email sender (SMTP)  
+✅ File upload with validation  
+✅ Local storage helper  
+✅ Pagination helper  
+✅ Utility functions (string, time)  
 ✅ Unit tests dengan coverage  
 ✅ Linting dengan golangci-lint  
 ✅ Docker & Docker Compose support  
 ✅ GitHub Actions CI/CD  
 ✅ Database migration scripts  
+✅ EditorConfig untuk konsistensi code style  
 
 ## Struktur Project
 
@@ -90,7 +102,8 @@ make run
 
 ## API Endpoints
 
-- `GET /health` - Health check
+- `GET /health` - Health check (DB + Redis status)
+- `GET /metrics` - Prometheus metrics
 - `GET /swagger/*` - Swagger UI (development only)
 - `POST /api/v1/users` - Create user
 - `GET /api/v1/users?page=1&limit=10` - Get user list with pagination
@@ -168,9 +181,20 @@ make docker-down
 
 ## Documentation
 
+- [Complete Features List](docs/FEATURES.md)
 - [Error Handling Guide](docs/ERROR_HANDLING.md)
+- [Authentication Guide](docs/AUTHENTICATION.md)
+- [Monitoring & Observability](docs/MONITORING.md)
 - [Production Features](docs/PRODUCTION_FEATURES.md)
 - [Deployment Guide](docs/DEPLOYMENT.md)
+
+## Project Structure Highlights
+
+- **Clean separation**: Domain → Usecase → Repository → Delivery
+- **Interface-driven**: Easy mocking and testing
+- **Middleware stack**: Auth, CORS, Rate Limit, Timeout, Security, Logging, Metrics
+- **Helper packages**: JWT, Password, Cache, Queue, Email, Storage, Utils, Validator
+- **Production-ready**: Docker, CI/CD, Monitoring, Error handling
 
 ## Response Format
 

@@ -8,15 +8,19 @@ import (
 )
 
 type RouteConfig struct {
-	Echo          *echo.Echo
-	UserHandler   *handler.UserHandler
-	HealthHandler *handler.HealthHandler
-	Config        *config.Config
+	Echo           *echo.Echo
+	UserHandler    *handler.UserHandler
+	HealthHandler  *handler.HealthHandler
+	MetricsHandler *handler.MetricsHandler
+	Config         *config.Config
 }
 
 func Setup(cfg *RouteConfig) {
 	// Health check
 	cfg.Echo.GET("/health", cfg.HealthHandler.HealthCheck)
+
+	// Metrics (Prometheus)
+	cfg.Echo.GET("/metrics", cfg.MetricsHandler.Metrics)
 
 	// Swagger (only in development)
 	if cfg.Config.App.Env == "development" {

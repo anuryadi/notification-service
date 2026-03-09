@@ -12,6 +12,8 @@ type Config struct {
 	Redis    RedisConfig
 	Log      LogConfig
 	Server   ServerConfig
+	JWT      JWTConfig
+	CORS     CORSConfig
 }
 
 type AppConfig struct {
@@ -47,6 +49,15 @@ type ServerConfig struct {
 	IdleTimeout  time.Duration
 	RateLimit    int
 	RateBurst    int
+}
+
+type JWTConfig struct {
+	Secret     string
+	Expiration time.Duration
+}
+
+type CORSConfig struct {
+	AllowedOrigins string
 }
 
 func Load() (*Config, error) {
@@ -87,6 +98,13 @@ func Load() (*Config, error) {
 			IdleTimeout:  getDurationOrDefault("SERVER_IDLE_TIMEOUT", 120*time.Second),
 			RateLimit:    getIntOrDefault("RATE_LIMIT_RPS", 100),
 			RateBurst:    getIntOrDefault("RATE_LIMIT_BURST", 200),
+		},
+		JWT: JWTConfig{
+			Secret:     getStringOrDefault("JWT_SECRET", "change-this-secret-key"),
+			Expiration: getDurationOrDefault("JWT_EXPIRATION", 24*time.Hour),
+		},
+		CORS: CORSConfig{
+			AllowedOrigins: getStringOrDefault("CORS_ALLOWED_ORIGINS", "*"),
 		},
 	}
 
