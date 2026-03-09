@@ -11,6 +11,7 @@ type Config struct {
 	Database DatabaseConfig
 	Redis    RedisConfig
 	Log      LogConfig
+	Server   ServerConfig
 }
 
 type AppConfig struct {
@@ -40,6 +41,14 @@ type LogConfig struct {
 	Level string
 }
 
+type ServerConfig struct {
+	ReadTimeout  time.Duration
+	WriteTimeout time.Duration
+	IdleTimeout  time.Duration
+	RateLimit    int
+	RateBurst    int
+}
+
 func Load() (*Config, error) {
 	viper.SetConfigFile(".env")
 	viper.AutomaticEnv()
@@ -59,9 +68,9 @@ func Load() (*Config, error) {
 			User:            viper.GetString("DB_USER"),
 			Password:        viper.GetString("DB_PASSWORD"),
 			Name:            viper.GetString("DB_NAME"),
-			MaxOpenConns:    viper.GetInt("DB_MAX_OPEN_CONNS"),
-			MaxIdleConns:    viper.GetInt("DB_MAX_IDLE_CONNS"),
-			ConnMaxLifetime: viper.GetDuration("DB_CONN_MAX_LIFETIME"),
+			MaxOpenConns:    getIntOrDefault("DB_MAX_OPEN_CONNS", 25),
+			MaxIdleConns:    getIntOrDefault("DB_MAX_IDLE_CONNS", 5),
+			ConnMaxLifetime: getDurationOrDefault("DB_CONN_MAX_LIFETIME", 5*time.Minute),
 		},
 		Redis: RedisConfig{
 			Host:     viper.GetString("REDIS_HOST"),
@@ -70,9 +79,37 @@ func Load() (*Config, error) {
 			DB:       viper.GetInt("REDIS_DB"),
 		},
 		Log: LogConfig{
-			Level: viper.GetString("LOG_LEVEL"),
+			Level: getStringOrDefault("LOG_LEVEL", "info"),
+		},
+		Server: ServerConfig{
+			ReadTimeout:  getDurationOrDefault("SERVER_READ_TIMEOUT", 10*time.Second),
+			WriteTimeout: getDurationOrDefault("SERVER_WRITE_TIMEOUT", 10*time.Second),
+			IdleTimeout:  getDurationOrDefault("SERVER_IDLE_TIMEOUT", 120*time.Second),
+			RateLimit:    getIntOrDefault("RATE_LIMIT_RPS", 100),
+			RateBurst:    getIntOrDefault("RATE_LIMIT_BURST", 200),
 		},
 	}
 
 	return config, nil
+}
+
+func getStringOrDefault(key, defaultValue string) string {
+	if viper.IsSet(key) {
+		return viper.GetString(key)
+	}
+	return defaultValue
+}
+
+func getIntOrDefault(key string, defaultValue int) int {
+	if viper.IsSet(key) {
+		return viper.GetInt(key)
+	}
+	return defaultValue
+}
+
+func getDurationOrDefault(key string, defaultValue time.Duration) time.Duration {
+	if viper.IsSet(key) {
+		return viper.GetDuration(key)
+	}
+	return defaultValue
 }

@@ -2,6 +2,28 @@
 
 Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal pattern menggunakan Echo v4.
 
+## Features
+
+✅ Clean Architecture dengan dependency injection  
+✅ PostgreSQL (SQLX) & Redis support  
+✅ Structured logging dengan Zap (trace ID per request)  
+✅ Request validation dengan go-playground/validator  
+✅ Standardized API response (success, error, pagination)  
+✅ Swagger documentation (development only)  
+✅ Graceful shutdown  
+✅ Health check endpoint  
+✅ Context propagation untuk timeout & cancellation  
+✅ Custom error handling dengan proper HTTP status codes  
+✅ Rate limiting per IP  
+✅ Security headers (XSS, HSTS, CSP, etc)  
+✅ Request timeout middleware  
+✅ Redis caching helper  
+✅ Unit tests dengan coverage  
+✅ Linting dengan golangci-lint  
+✅ Docker & Docker Compose support  
+✅ GitHub Actions CI/CD  
+✅ Database migration scripts  
+
 ## Struktur Project
 
 ```
@@ -25,21 +47,13 @@ Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal patter
 │   ├── config/
 │   ├── database/
 │   ├── logger/
-│   └── validator/
-└── migrations/                     # SQL migrations
+│   ├── validator/
+│   ├── errors/                     # Custom error types
+│   └── cache/                      # Redis cache helper
+├── migrations/                     # SQL migrations
+├── scripts/                        # Build & test scripts
+└── docs/                           # Documentation
 ```
-
-## Fitur
-
-- Clean Architecture dengan dependency injection
-- PostgreSQL (SQLX) & Redis support
-- Structured logging dengan Zap (trace ID per request)
-- Request validation dengan go-playground/validator
-- Standardized API response (success, error, pagination)
-- Swagger documentation (development only)
-- Graceful shutdown
-- Health check endpoint
-- Context propagation untuk timeout & cancellation
 
 ## Setup
 
@@ -80,6 +94,32 @@ make run
 - `GET /swagger/*` - Swagger UI (development only)
 - `POST /api/v1/users` - Create user
 - `GET /api/v1/users?page=1&limit=10` - Get user list with pagination
+- `GET /api/v1/users/:id` - Get user by ID
+
+## Error Handling
+
+Boilerplate ini menggunakan centralized error handling dengan custom error types:
+
+- `404 Not Found` - Resource tidak ditemukan
+- `400 Bad Request` - Request tidak valid atau validation error
+- `409 Conflict` - Resource sudah ada (duplicate)
+- `401 Unauthorized` - Authentication error
+- `403 Forbidden` - Authorization error
+- `500 Internal Server Error` - Server error
+
+Semua error response mengikuti format standar:
+```json
+{
+  "meta": {
+    "success": false,
+    "message": "Error message",
+    "code": 404
+  },
+  "errors": null
+}
+```
+
+Lihat [ERROR_HANDLING.md](docs/ERROR_HANDLING.md) untuk detail lengkap.
 
 ## Contoh Request
 
@@ -94,6 +134,43 @@ Get User List:
 ```bash
 curl http://localhost:8080/api/v1/users?page=1&limit=10
 ```
+
+Get User by ID:
+```bash
+curl http://localhost:8080/api/v1/users/1
+```
+
+## Testing & Quality
+
+```bash
+# Run tests with coverage
+make test
+
+# Run linters
+make lint
+
+# Run both
+make test && make lint
+```
+
+## Docker Deployment
+
+```bash
+# Start all services (app, postgres, redis)
+make docker-up
+
+# View logs
+make docker-logs
+
+# Stop services
+make docker-down
+```
+
+## Documentation
+
+- [Error Handling Guide](docs/ERROR_HANDLING.md)
+- [Production Features](docs/PRODUCTION_FEATURES.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
 
 ## Response Format
 

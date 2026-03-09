@@ -77,8 +77,14 @@ func main() {
 	// Middleware
 	e.Use(middleware.Recover())
 	e.Use(middleware.CORS())
+	e.Use(custommw.Security())
 	e.Use(custommw.RequestID())
 	e.Use(custommw.Logger(log))
+	e.Use(custommw.Timeout(30 * time.Second))
+
+	// Rate limiting
+	rateLimiter := custommw.NewRateLimiter(cfg.Server.RateLimit, cfg.Server.RateBurst)
+	e.Use(rateLimiter.Limit())
 
 	// Setup routes
 	route.Setup(&route.RouteConfig{

@@ -1,7 +1,7 @@
 include .env
 export
 
-.PHONY: run swagger migrate-up migrate-down migrate-create help
+.PHONY: run swagger migrate-up migrate-down migrate-create help test lint docker-build docker-up docker-down
 
 run:
 	go run cmd/api/main.go
@@ -33,6 +33,26 @@ migrate-create:
 	echo "Created migrations/$${timestamp}_$${name}.up.sql"; \
 	echo "Created migrations/$${timestamp}_$${name}.down.sql"
 
+test:
+	@chmod +x scripts/test.sh
+	@./scripts/test.sh
+
+lint:
+	@chmod +x scripts/lint.sh
+	@./scripts/lint.sh
+
+docker-build:
+	docker-compose build
+
+docker-up:
+	docker-compose up -d
+
+docker-down:
+	docker-compose down
+
+docker-logs:
+	docker-compose logs -f app
+
 help:
 	@echo "Available commands:"
 	@echo "  make run            - Run the application"
@@ -40,4 +60,10 @@ help:
 	@echo "  make migrate-up     - Run all up migrations"
 	@echo "  make migrate-down   - Run all down migrations"
 	@echo "  make migrate-create - Create new migration files"
+	@echo "  make test           - Run tests with coverage"
+	@echo "  make lint           - Run linters"
+	@echo "  make docker-build   - Build Docker image"
+	@echo "  make docker-up      - Start Docker containers"
+	@echo "  make docker-down    - Stop Docker containers"
+	@echo "  make docker-logs    - View application logs"
 	@echo "  make help           - Show this help message"
