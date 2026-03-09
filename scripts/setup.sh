@@ -48,12 +48,24 @@ if ! command -v golangci-lint &> /dev/null; then
     go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
 fi
 
+# Install mockgen
+if ! command -v mockgen &> /dev/null; then
+    echo "Installing mockgen..."
+    go install go.uber.org/mock/mockgen@latest
+fi
+
 echo "✅ Development tools installed"
 
 # Generate Swagger docs
 echo "📚 Generating Swagger documentation..."
 swag init -g cmd/api/main.go -o docs
 echo "✅ Swagger docs generated"
+
+# Generate mocks
+echo "🔧 Generating mocks..."
+chmod +x scripts/generate-mocks.sh
+./scripts/generate-mocks.sh
+echo "✅ Mocks generated"
 
 # Create necessary directories
 echo "📁 Creating directories..."
@@ -69,5 +81,11 @@ echo "1. Update .env with your configuration"
 echo "2. Start PostgreSQL and Redis: docker-compose up -d postgres redis"
 echo "3. Run migrations: make migrate-up"
 echo "4. Start the application: make run"
+echo ""
+echo "Development commands:"
+echo "  make mocks          - Generate mocks for testing"
+echo "  make test           - Run tests"
+echo "  make lint           - Run linters"
+echo "  make security-check - Run security checks"
 echo ""
 echo "For more information, see README.md"

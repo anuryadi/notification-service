@@ -4,5 +4,21 @@
 *.log
 tmp/
 vendor/
-docs/
 bin/
+coverage.out
+coverage.html
+gosec-report.json
+internal/mocks/
+uploads/
+*.test
+*.out
+
+# Swagger generated files
+docs/swagger.json
+docs/swagger.yaml
+docs/docs.go
+
+# SonarQube
+.scannerwork/
+test-report.json
+golangci-lint-report.xml

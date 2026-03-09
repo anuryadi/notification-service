@@ -38,6 +38,7 @@ Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal patter
 ✅ Unit tests dengan coverage  
 ✅ Linting dengan golangci-lint  
 ✅ Security scanning dengan gosec  
+✅ SonarQube integration untuk code quality  
 ✅ Docker & Docker Compose support  
 ✅ GitHub Actions CI/CD  
 ✅ Database migration scripts  
@@ -225,6 +226,9 @@ Error:
 ## Testing & Quality
 
 ```bash
+# Generate mocks for testing
+make mocks
+
 # Run tests with coverage
 make test
 
@@ -234,9 +238,15 @@ make lint
 # Run security checks
 make security-check
 
-# Run all checks
-make test && make lint && make security-check
+# Run SonarQube analysis
+make sonar
+
+# Run all quality checks
+make mocks && make test && make lint && make security-check && make sonar
 ```
+
+For detailed testing guide, see [Testing Guide](docs/TESTING.md).  
+For SonarQube setup, see [SonarQube Guide](docs/SONARQUBE.md).
 
 ## Docker Deployment
 
@@ -254,6 +264,9 @@ make docker-down
 ## Documentation
 
 - [Quick Start Guide](docs/QUICK_START.md) ⭐
+- [API Documentation](docs/API.md) 📡
+- [Testing Guide](docs/TESTING.md) 🧪
+- [SonarQube Integration](docs/SONARQUBE.md) 📊
 - [Security Best Practices](docs/SECURITY.md) 🔒
 - [Complete Features List](docs/FEATURES.md)
 - [Error Handling Guide](docs/ERROR_HANDLING.md)

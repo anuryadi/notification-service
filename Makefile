@@ -1,7 +1,7 @@
 include .env
 export
 
-.PHONY: run swagger migrate-up migrate-down migrate-create help test lint docker-build docker-up docker-down security-check
+.PHONY: run swagger migrate-up migrate-down migrate-create help test lint docker-build docker-up docker-down security-check mocks sonar
 
 run:
 	go run cmd/api/main.go
@@ -33,6 +33,10 @@ migrate-create:
 	echo "Created migrations/$${timestamp}_$${name}.up.sql"; \
 	echo "Created migrations/$${timestamp}_$${name}.down.sql"
 
+mocks:
+	@chmod +x scripts/generate-mocks.sh
+	@./scripts/generate-mocks.sh
+
 test:
 	@chmod +x scripts/test.sh
 	@./scripts/test.sh
@@ -44,6 +48,16 @@ lint:
 security-check:
 	@chmod +x scripts/security-check.sh
 	@./scripts/security-check.sh
+
+sonar:
+	@chmod +x scripts/sonar-scan.sh
+	@./scripts/sonar-scan.sh
+
+sonar-up:
+	docker-compose -f docker-compose.sonar.yml up -d
+
+sonar-down:
+	docker-compose -f docker-compose.sonar.yml down
 
 docker-build:
 	docker-compose build
@@ -64,9 +78,13 @@ help:
 	@echo "  make migrate-up     - Run all up migrations"
 	@echo "  make migrate-down   - Run all down migrations"
 	@echo "  make migrate-create - Create new migration files"
+	@echo "  make mocks          - Generate mocks for testing"
 	@echo "  make test           - Run tests with coverage"
 	@echo "  make lint           - Run linters"
 	@echo "  make security-check - Run security checks"
+	@echo "  make sonar          - Run SonarQube analysis"
+	@echo "  make sonar-up       - Start SonarQube server"
+	@echo "  make sonar-down     - Stop SonarQube server"
 	@echo "  make docker-build   - Build Docker image"
 	@echo "  make docker-up      - Start Docker containers"
 	@echo "  make docker-down    - Stop Docker containers"

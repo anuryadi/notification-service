@@ -11,6 +11,9 @@ import (
 	apperrors "github.com/anuryadi/go-boilerplate/pkg/errors"
 )
 
+// Manual mock for demonstration
+// Use `make mocks` to generate mocks automatically
+
 type mockUserRepository struct {
 	createFunc     func(ctx context.Context, user *domain.User) error
 	getByEmailFunc func(ctx context.Context, email string) (*domain.User, error)
@@ -130,3 +133,36 @@ func TestGetUserByID_NotFound(t *testing.T) {
 		t.Errorf("Expected status code 404, got %d", appErr.StatusCode)
 	}
 }
+
+// Example using generated mocks (after running `make mocks`)
+/*
+func TestCreateUser_WithGeneratedMock(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+
+	mockRepo := mocks.NewMockUserRepository(ctrl)
+
+	// Setup expectations
+	mockRepo.EXPECT().
+		GetByEmail(gomock.Any(), "test@example.com").
+		Return(nil, sql.ErrNoRows)
+
+	mockRepo.EXPECT().
+		Create(gomock.Any(), gomock.Any()).
+		DoAndReturn(func(ctx context.Context, user *domain.User) error {
+			user.ID = 1
+			return nil
+		})
+
+	uc := usecase.NewUserUsecase(mockRepo)
+	user := &domain.User{
+		Name:  "Test User",
+		Email: "test@example.com",
+	}
+
+	err := uc.CreateUser(context.Background(), user)
+	if err != nil {
+		t.Errorf("Expected no error, got %v", err)
+	}
+}
+*/
