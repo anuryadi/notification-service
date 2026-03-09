@@ -69,36 +69,39 @@ Production-ready Golang boilerplate dengan Clean Architecture / Hexagonal patter
 
 ## Setup
 
-1. Copy environment file:
+1. **Clone repository:**
 ```bash
-cp .env.example .env
+git clone <your-repo-url>
+cd go-boilerplate
 ```
 
-2. Install dependencies:
+2. **Quick setup (automated):**
 ```bash
-go mod download
+chmod +x scripts/setup.sh
+./scripts/setup.sh
 ```
 
-3. Jalankan PostgreSQL dan Redis (via Docker):
+3. **Start services:**
 ```bash
-docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=boilerplate_db postgres:15
-docker run -d -p 6379:6379 redis:7
+docker-compose up -d
 ```
 
-4. Jalankan migrasi database:
+4. **Run migrations:**
 ```bash
-psql -h localhost -U postgres -d boilerplate_db -f migrations/001_create_users_table.up.sql
+make migrate-up
 ```
 
-5. Generate Swagger docs:
-```bash
-make swagger
-```
-
-6. Jalankan aplikasi:
+5. **Start application:**
 ```bash
 make run
 ```
+
+6. **Access Swagger UI:**
+```
+http://localhost:8080/swagger/index.html
+```
+
+For detailed setup instructions, see [Quick Start Guide](docs/QUICK_START.md).
 
 ## API Endpoints
 
@@ -181,12 +184,15 @@ make docker-down
 
 ## Documentation
 
+- [Quick Start Guide](docs/QUICK_START.md) ⭐
 - [Complete Features List](docs/FEATURES.md)
 - [Error Handling Guide](docs/ERROR_HANDLING.md)
 - [Authentication Guide](docs/AUTHENTICATION.md)
 - [Monitoring & Observability](docs/MONITORING.md)
 - [Production Features](docs/PRODUCTION_FEATURES.md)
 - [Deployment Guide](docs/DEPLOYMENT.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
 
 ## Project Structure Highlights
 
