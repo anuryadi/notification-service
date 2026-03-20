@@ -1,4 +1,4 @@
-# Senior Backend Engineer: Notification Service
+# Notification Service
 
 > **Mendemonstrasikan arsitektur backend production-ready, pola reliability, dan operational excellence**
 
