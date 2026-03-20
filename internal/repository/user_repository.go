@@ -3,7 +3,7 @@ package repository
 import (
 	"context"
 
-	"github.com/anuryadi/go-boilerplate/internal/domain"
+	"github.com/anuryadi/notification-service/internal/domain"
 	"github.com/jmoiron/sqlx"
 )
 

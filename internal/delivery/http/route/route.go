@@ -1,8 +1,8 @@
 package route
 
 import (
-	"github.com/anuryadi/go-boilerplate/internal/delivery/http/handler"
-	"github.com/anuryadi/go-boilerplate/pkg/config"
+	"github.com/anuryadi/notification-service/internal/delivery/http/handler"
+	"github.com/anuryadi/notification-service/pkg/config"
 	"github.com/labstack/echo/v4"
 	echoSwagger "github.com/swaggo/echo-swagger"
 )

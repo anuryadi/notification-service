@@ -3,9 +3,9 @@ package handler
 import (
 	"net/http"
 
-	"github.com/anuryadi/go-boilerplate/internal/delivery/http/dto"
-	"github.com/anuryadi/go-boilerplate/internal/domain"
-	"github.com/anuryadi/go-boilerplate/pkg/validator"
+	"github.com/anuryadi/notification-service/internal/delivery/http/dto"
+	"github.com/anuryadi/notification-service/internal/domain"
+	"github.com/anuryadi/notification-service/pkg/validator"
 	"github.com/labstack/echo/v4"
 )
 

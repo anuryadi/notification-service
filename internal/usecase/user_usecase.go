@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"errors"
 
-	"github.com/anuryadi/go-boilerplate/internal/domain"
-	apperrors "github.com/anuryadi/go-boilerplate/pkg/errors"
+	"github.com/anuryadi/notification-service/internal/domain"
+	apperrors "github.com/anuryadi/notification-service/pkg/errors"
 )
 
 type userUsecase struct {

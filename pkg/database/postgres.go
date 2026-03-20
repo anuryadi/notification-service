@@ -3,7 +3,7 @@ package database
 import (
 	"fmt"
 
-	"github.com/anuryadi/go-boilerplate/pkg/config"
+	"github.com/anuryadi/notification-service/pkg/config"
 	"github.com/jmoiron/sqlx"
 	_ "github.com/lib/pq"
 )

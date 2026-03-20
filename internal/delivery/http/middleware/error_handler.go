@@ -3,8 +3,8 @@ package middleware
 import (
 	"net/http"
 
-	"github.com/anuryadi/go-boilerplate/internal/delivery/http/dto"
-	apperrors "github.com/anuryadi/go-boilerplate/pkg/errors"
+	"github.com/anuryadi/notification-service/internal/delivery/http/dto"
+	apperrors "github.com/anuryadi/notification-service/pkg/errors"
 	"github.com/labstack/echo/v4"
 )
 

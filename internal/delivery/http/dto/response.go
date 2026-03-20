@@ -1,6 +1,6 @@
 package dto
 
-import "github.com/anuryadi/go-boilerplate/internal/domain"
+import "github.com/anuryadi/notification-service/internal/domain"
 
 type Meta struct {
 	Success bool   `json:"success"`

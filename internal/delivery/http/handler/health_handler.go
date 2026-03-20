@@ -3,7 +3,7 @@ package handler
 import (
 	"net/http"
 
-	"github.com/anuryadi/go-boilerplate/internal/delivery/http/dto"
+	"github.com/anuryadi/notification-service/internal/delivery/http/dto"
 	"github.com/jmoiron/sqlx"
 	"github.com/labstack/echo/v4"
 	"github.com/redis/go-redis/v9"

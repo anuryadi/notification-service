@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/anuryadi/go-boilerplate/pkg/jwt"
+	"github.com/anuryadi/notification-service/pkg/jwt"
 	"github.com/labstack/echo/v4"
 )
 

@@ -6,9 +6,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/anuryadi/go-boilerplate/internal/domain"
-	"github.com/anuryadi/go-boilerplate/internal/usecase"
-	apperrors "github.com/anuryadi/go-boilerplate/pkg/errors"
+	"github.com/anuryadi/notification-service/internal/domain"
+	"github.com/anuryadi/notification-service/internal/usecase"
+	apperrors "github.com/anuryadi/notification-service/pkg/errors"
 )
 
 // Manual mock for demonstration
